@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Billions Network</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --bg:#e6f7ff;
+      --accent1:#00a3ff;
+      --accent2:#0066ff;
+      --card:#ffffff;
+      --muted:#475569;
+      --live:#00c853;
+      --ended:#94a3b8;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      background:var(--bg);
+      color:#0b1220;
+      -webkit-font-smoothing:antialiased;
+      padding:20px;
+      text-align:center;
+    }
+    h1{font-size:36px;margin:18px 0;}
+    h2{font-size:28px;margin:20px 0 12px;}
+    p{max-width:900px;margin:0 auto 14px;font-size:17px;line-height:1.6;text-align:justify;}
+    .logo{width:180px;border-radius:12px;margin:12px auto;display:block;}
+    .join-btn{display:inline-block;margin-top:14px;padding:12px 22px;border-radius:10px;background:linear-gradient(90deg,var(--accent2),var(--accent1));color:white;text-decoration:none;font-weight:800;box-shadow:0 8px 26px rgba(2,6,23,0.08);}
+    .card{background:var(--card);border-radius:14px;padding:18px;margin:20px auto;max-width:1100px;box-shadow:0 12px 36px rgba(2,6,23,0.06);text-align:left;}
+    .center{text-align:center;}
+    .logo-anim{width:220px;display:block;margin:8px auto;animation:float 4s ease-in-out infinite;}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start;}
+    .buy-section{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:12px;}
+    .buy-card{background:#fff;padding:16px;border-radius:12px;width:260px;text-align:center;box-shadow:0 8px 26px rgba(2,6,23,0.04);}
+    .buy-btn{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#fff;text-decoration:none;font-weight:800;}
+    .countdown-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px;}
+    .cd-pill{background:rgba(255,255,255,0.9);padding:10px 12px;border-radius:10px;min-width:72px;text-align:center;font-weight:800;}
+    /* Schedule table */
+    .schedule{width:100%;border-collapse:collapse;font-size:15px;}
+    .schedule th,.schedule td{padding:12px 10px;border-bottom:1px solid #eef6ff;text-align:left;}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:800;color:white;font-size:13px;}
+    .badge.live{background:var(--live);}
+    .badge.upcoming{background:#0066ff;}
+    .badge.ended{background:var(--ended);color:#fff;}
+    .small-muted{color:var(--muted);font-size:13px;}
+    .phases{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:12px;}
+    .phase-card{background:#f9fcff;padding:12px;border-radius:8px;border:1px solid #eef2ff;width:220px;color:var(--muted);line-height:1.4;}
+    footer{margin-top:28px;text-align:center;font-size:14px;color:#555;}
+    @media (max-width:980px){
+      .grid{grid-template-columns:1fr;}
+      .logo-anim{width:70%;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="center">
+    <h1>Welcome to Billions Network</h1>
+    <img class="logo" src="https://i.ibb.co/m53mpCSy/IMG-20250929-204151.jpg" alt="Billions Network Logo">
+    <div><a class="join-btn" href="https://signup.billions.network/sign-in" target="_blank">Join Now</a></div>
+  </div>
+
+  <!-- Genesis Section -->
+  <section class="card" id="genesis">
+    <h1 class="center">Billions Genesis NFT 1st Collection</h1>
+    <div class="grid">
+      <div>
+        <h2>Genesis NFT Overview</h2>
+        <p>
+          Billions is the human and AI network, built on mobile-first verification to scale the internet of value. 
+          With accessibility and privacy at the forefront, Billions provides a decentralized and scalable alternative 
+          to existing proof of humanity solutions. Billions Genesis is the first NFT drop created by Billions Network on Polygon.
+        </p>
+
+        <h2>Mint Schedule</h2>
+        <table class="schedule" aria-live="polite" id="gen-schedule">
+          <thead>
+            <tr><th>Phase</th><th>Starts (GMT+8)</th><th>Price / Limit</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <!-- Rows inserted by JS to preserve exact wording -->
+          </tbody>
+        </table>
+
+        <div style="margin-top:12px;text-align:center;">
+          <div class="small-muted">Countdown to next event</div>
+          <div class="countdown-row" id="gen-countdown">
+            <div class="cd-pill"><span id="gen-days">00</span><div style="font-size:12px;color:#64748b">Days</div></div>
+            <div class="cd-pill"><span id="gen-hours">00</span><div style="font-size:12px;color:#64748b">Hours</div></div>
+            <div class="cd-pill"><span id="gen-mins">00</span><div style="font-size:12px;color:#64748b">Mins</div></div>
+            <div class="cd-pill"><span id="gen-secs">00</span><div style="font-size:12px;color:#64748b">Secs</div></div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <img class="logo-anim" src="https://i.ibb.co/8gnfdz8y/1000034170-removebg-preview.png" alt="Genesis Logo">
+        <div style="text-align:center;margin-top:12px;">
+          <div style="font-weight:800">Price (example)</div>
+          <div class="small-muted">0.05 ETH (illustrative)</div>
+        </div>
+
+        <div style="margin-top:18px;text-align:center;">
+          <a class="buy-btn" href="https://magiceden.io/collections/polygon/billions-genesis" target="_blank">Buy on Magic Eden</a>
+          <div style="height:8px"></div>
+          <a class="buy-btn" href="https://opensea.io/collection/billions-genesis" target="_blank">Buy on OpenSea</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Supermasks Section (kept as requested) -->
+  <section class="card" id="supermasks">
+    <h1 class="center">Billions Supermasks NFT</h1>
+    <img class="logo-anim" src="https://i.ibb.co/p6T9xCdH/IMG-20250930-210156.jpg" alt="Billions Supermasks Logo">
+    <p>
+      Our 2nd official NFT collection is here: <strong>Billions Supermasks</strong>.
+      Each Supermask represents a unique human. In a world where bots, deepfakes,
+      and AI clones blur reality, your Supermask is your new identity superpower.
+    </p>
+
+    <div style="text-align:center;margin-top:8px;">
+      <div class="small-muted">📆 Save the date: <strong>Monday 6th October, 13:00 UTC</strong></div>
+      <div class="countdown-row" id="sm-countdown" style="margin-top:10px;">
+        <div class="cd-pill"><span id="sm-days">00</span><div style="font-size:12px;color:#64748b">Days</div></div>
+        <div class="cd-pill"><span id="sm-hours">00</span><div style="font-size:12px;color:#64748b">Hours</div></div>
+        <div class="cd-pill"><span id="sm-mins">00</span><div style="font-size:12px;color:#64748b">Mins</div></div>
+        <div class="cd-pill"><span id="sm-secs">00</span><div style="font-size:12px;color:#64748b">Secs</div></div>
+      </div>
+    </div>
+
+    <h2 class="center">Mint Snapshot</h2>
+    <div class="card" style="margin-top:12px;">
+      <div style="font-size:16px;"><strong>Name:</strong> Billions Supermasks</div>
+      <div style="font-size:16px;margin-top:8px;"><strong>Description:</strong> Supermasks NFT collection designed by Billions Network</div>
+      <div style="font-size:16px;margin-top:8px;"><strong>Utility:</strong> Multiplier for Billions leaderboard on Kaito + Discord role + Future rewards</div>
+      <div style="font-size:16px;margin-top:8px;"><strong>Total Supply:</strong> 8,888</div>
+      <div style="font-size:16px;margin-top:8px;"><strong>Mint Price:</strong> $75 ( $50 with discount )</div>
+      <div style="font-size:16px;margin-top:8px;"><strong>Blockchain:</strong> Polygon</div>
+    </div>
+
+    <h2 class="center" style="margin-top:18px;">Phases</h2>
+    <div class="phases" style="margin-top:8px;">
+      <div class="phase-card"><strong>Phase 1 (Free mint / GTD)</strong><br>Earned via activities in the community, Genesis burn, for creators, yappers, team allocation and cross-community collabs</div>
+      <div class="phase-card"><strong>Phase 2 (Discount / GTD)</strong><br>Mint with discount guaranteed for community, Genesis holders, NFT collabs and creators</div>
+      <div class="phase-card"><strong>Phase 3 (Paid / GTD)</strong><br>Mint at a fixed price, guaranteed for NFT collabs</div>
+      <div class="phase-card"><strong>Phase 4 (Paid / FCFS)</strong><br>Mint at a fixed price, but spots are overallocated. First-come-first-serve</div>
+      <div class="phase-card" style="width:460px;"><strong>Phase 5 (Public)</strong><br>First-come-first-serve, unfilled spots.</div>
+    </div>
+
+    <div style="text-align:center;margin-top:18px;font-weight:700;">Mint your NFT and help write the next chapter of a network built to scale communities to billions of humans.</div>
+  </section>
+
+  <!-- Join buttons -->
+  <section style="max-width:1100px;margin:18px auto;text-align:center;">
+    <h2>Join Billions Community</h2>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px;">
+      <a class="join-btn" style="background:#1DA1F2" href="https://x.com/billions_ntwk?t=vhJ00hkLpozt0Ljqk1JfNg&s=09" target="_blank">Follow Billions</a>
+      <a class="join-btn" style="background:#00acee" href="https://twitter.com/i/communities/1952378952506323258" target="_blank">Join Billions Yeppers</a>
+      <a class="join-btn" style="background:#5865F2" href="https://discord.gg/billions-ntwk" target="_blank">Join Discord</a>
+      <a class="join-btn" style="background:#1DA1F2" href="https://x.com/jgonzalezferrer?t=AEfsRuRjPTxJfkwUVvwnYw&s=09" target="_blank">Follow Javi</a>
+      <a class="join-btn" style="background:#1DA1F2" href="https://x.com/0xrabbysheikh?t=dJX3Uiw-v-8WjzI3TH1Z6Q&s=09" target="_blank">Follow Me</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>© 2025 Billions network | Made by Rabby Sheikh</footer>
+
+  <script>
+    /************************************************************************
+     Genesis schedule + live status
+     - Times provided in the screenshot are in GMT+8 (UTC+8). We convert to UTC.
+     - All phase times use year 2025 based on your screenshot context.
+     ************************************************************************/
+
+    // Helper: convert local GMT+8 time string to UTC timestamp
+    function gmt8ToUtcTs(dateStrGMT8) {
+      // dateStrGMT8 should be like "2025-10-06T21:00:00" (local GMT+8)
+      // Create Date object by appending 'Z' after subtracting 8 hours => easier: create as UTC by using Date.UTC with components minus 8h
+      const d = new Date(dateStrGMT8 + "+08:00"); // modern browsers support parsing with offset
+      return d.getTime();
+    }
+
+    // Define genesis phases (exact wording preserved)
+    const genesisPhases = [
+      {
+        id: 'free',
+        title: 'Free mint / GTD',
+        startsGMT8: '2025-10-06T21:00:00', // Oct 6 9:00 PM GMT+8
+        info: '1.00 POL | LIMIT 1 PER WALLET'
+      },
+      {
+        id: 'discount',
+        title: 'Discount / GTD',
+        startsGMT8: '2025-10-07T00:00:00', // Oct 7 12:00 AM GMT+8
+        info: '208.00 POL | LIMIT 1 PER WALLET'
+      },
+      {
+        id: 'paid_gtd',
+        title: 'Paid / GTD',
+        startsGMT8: '2025-10-07T02:00:00',
+        info: '313.00 POL | LIMIT 1 PER WALLET'
+      },
+      {
+        id: 'paid_fcfs',
+        title: 'Paid / FCFS',
+        startsGMT8: '2025-10-07T04:00:00',
+        info: '313.00 POL | LIMIT 1 PER WALLET'
+      },
+      {
+        id: 'public',
+        title: 'Public stage',
+        startsGMT8: '2025-10-07T05:00:00',
+        endsGMT8: '2025-10-08T11:00:00',
+        info: '313.00 POL | LIMIT 11 PER WALLET'
+      }
+    ];
+
+    // Compute UTC timestamps and render table
+    const tbody = document.querySelector('#gen-schedule tbody');
+
+    genesisPhases.forEach(phase => {
+      const tr = document.createElement('tr');
+      const tdTitle = document.createElement('td');
+      tdTitle.innerHTML = `<strong>${phase.title}</strong>`;
+      const tdStart = document.createElement('td');
+      tdStart.textContent = phase.startsGMT8 + ' (GMT+8)';
+      const tdInfo = document.createElement('td');
+      tdInfo.textContent = phase.info || '';
+      const tdStatus = document.createElement('td');
+      tdStatus.id = `status-${phase.id}`;
+      tdStatus.innerHTML = `<span class="badge upcoming">UPCOMING</span>`;
+
+      // store timestamps
+      phase._startTs = gmt8ToUtcTs(phase.startsGMT8);
+      if (phase.endsGMT8) phase._endTs = gmt8ToUtcTs(phase.endsGMT8);
+
+      tr.appendChild(tdTitle);
+      tr.appendChild(tdStart);
+      tr.appendChild(tdInfo);
+      tr.appendChild(tdStatus);
+      tbody.appendChild(tr);
+    });
+
+    // Determine current phase and next phase
+    function updateGenesisStatus(){
+      const now = Date.now();
+      let current = null;
+      let next = null;
+
+      // find current phase
+      for (let i=0;i<genesisPhases.length;i++){
+        const ph = genesisPhases[i];
+        const start = ph._startTs;
+        const end = ph._endTs || ( (i+1<genesisPhases.length) ? genesisPhases[i+1]._startTs : null );
+        if (end && now >= start && now < end) {
+          current = ph;
+          next = genesisPhases[i+1] || null;
+          break;
+        }
+        if (!end && now >= start) {
+          current = ph;
+          next = null;
+          break;
+        }
+      }
+      if (!current) {
+        // find next upcoming
+        next = genesisPhases.find(ph => ph._startTs > now) || null;
+      }
+
+      // update each badge
+      genesisPhases.forEach((ph,i) => {
+        const statusTd = document.getElementById(`status-${ph.id}`);
+        statusTd.innerHTML = '';
+        if (current && current.id === ph.id) {
+          statusTd.innerHTML = `<span class="badge live">LIVE</span>`;
+        } else {
+          const nowt = Date.now();
+          if (ph._startTs > nowt) statusTd.innerHTML = `<span class="badge upcoming">UPCOMING</span>`;
+          else {
+            // ended
+            // For public, if it has an end and now > end -> ended
+            if (ph._endTs && nowt >= ph._endTs) statusTd.innerHTML = `<span class="badge ended">ENDED</span>`;
+            else if (!ph._endTs && (i < genesisPhases.length-1) && nowt >= ph._startTs && nowt < genesisPhases[i+1]._startTs) {
+              // between start and next start (should be handled as current earlier) — but fallback
+              statusTd.innerHTML = `<span class="badge live">LIVE</span>`;
+            } else if (ph._startTs <= nowt) {
+              // started but not ended and maybe next later -> if not current then ENDED
+              statusTd.innerHTML = `<span class="badge ended">ENDED</span>`;
+            } else {
+              statusTd.innerHTML = `<span class="badge upcoming">UPCOMING</span>`;
+            }
+          }
+        }
+      });
+
+      // update countdown to next relevant event (if current -> countdown to its end or next phase; if none -> to next start)
+      let targetTs = null;
+      let label = null;
+      if (current) {
+        // if current has end use it, else use next start if available
+        if (current._endTs) {
+          targetTs = current._endTs;
+          label = 'Time left in current phase';
+        } else {
+          const idx = genesisPhases.findIndex(p=>p.id===current.id);
+          const nxt = genesisPhases[idx+1];
+          if (nxt) {
+            targetTs = nxt._startTs;
+            label = 'Time until next phase';
+          } else {
+            targetTs = null;
+          }
+        }
+      } else if (next) {
+        targetTs = next._startTs;
+        label = 'Time until next phase';
+      } else {
+        // no upcoming phases
+        targetTs = null;
+      }
+
+      // show label in small-muted cell above countdown (we already have static label). Update countdown numbers:
+      if (targetTs) {
+        const diff = targetTs - Date.now();
+        const days = Math.floor(diff / (1000*60*60*24));
+        let rem = diff - days*(1000*60*60*24);
+        const hours = Math.floor(rem / (1000*60*60)); rem -= hours*(1000*60*60);
+        const mins = Math.floor(rem / (1000*60)); rem -= mins*(1000*60);
+        const secs = Math.floor(rem / 1000);
+        document.getElementById('gen-days').textContent = String(Math.max(0,days)).padStart(2,'0');
+        document.getElementById('gen-hours').textContent = String(Math.max(0,hours)).padStart(2,'0');
+        document.getElementById('gen-mins').textContent = String(Math.max(0,mins)).padStart(2,'0');
+        document.getElementById('gen-secs').textContent = String(Math.max(0,secs)).padStart(2,'0');
+      } else {
+        document.getElementById('gen-days').textContent = '00';
+        document.getElementById('gen-hours').textContent = '00';
+        document.getElementById('gen-mins').textContent = '00';
+        document.getElementById('gen-secs').textContent = '00';
+      }
+    }
+
+    // Also keep the Supermasks countdown running (existing)
+    const supermasksDate = new Date("2025-10-06T13:00:00Z").getTime(); // Monday 6 Oct 13:00 UTC = 21:00 GMT+8
+    function updateSupermasksCountdown(){
+      const now = Date.now();
+      let diff = supermasksDate - now;
+      if(diff <= 0){
+        ['sm-days','sm-hours','sm-mins','sm-secs'].forEach(id=>document.getElementById(id).textContent='00');
+        return;
+      }
+      const d=Math.floor(diff/(1000*60*60*24)); diff-=d*(1000*60*60*24);
+      const h=Math.floor(diff/(1000*60*60)); diff-=h*(1000*60*60);
+      const m=Math.floor(diff/(1000*60)); diff-=m*(1000*60);
+      const s=Math.floor(diff/1000);
+      document.getElementById('sm-days').textContent=String(d).padStart(2,'0');
+      document.getElementById('sm-hours').textContent=String(h).padStart(2,'0');
+      document.getElementById('sm-mins').textContent=String(m).padStart(2,'0');
+      document.getElementById('sm-secs').textContent=String(s).padStart(2,'0');
+    }
+
+    // initialize and run interval
+    updateGenesisStatus();
+    updateSupermasksCountdown();
+    setInterval(()=>{ updateGenesisStatus(); updateSupermasksCountdown(); },1000);
+
+  </script>
+</body>
+</html>
